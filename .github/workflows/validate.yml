@@ -1,0 +1,34 @@
+# -----------------------------------------------------------------------------
+# Resumen:     valida la configuración de este repo en cada PR.
+# Propósito:   que ningún archivo mal ubicado, clave mal escrita, secreto o
+#              edición a mano de una carpeta de servicio llegue a main, que es
+#              la rama que sirve el Config Server. No usa credenciales.
+# Cómo encaja: llama a properties-validate de lab-cfgserver-workflows, fijado
+#              por SHA del tag v1.1.0. Renovate propone las versiones nuevas.
+# Referencias: std-config-externalization R16; std-github-actions R02, R09;
+#              std-git-repo-structure 4.3 y R07.
+# -----------------------------------------------------------------------------
+name: validate
+
+# Todo PR entra directo a main: la sincronización (sync/*) y los cambios a la
+# raíz (std-git-repo-structure R17).
+on:
+  pull_request:
+    branches: [main]
+
+# Sin permisos por defecto: el job pide solo lo que usa (R01).
+permissions: {}
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  properties:
+    name: Propiedades
+    permissions:
+      contents: read
+    uses: alftorr0/lab-cfgserver-workflows/.github/workflows/properties-validate.yml@e0f538248e5b7aae0c11c1177ccae68988b74780 # v1.1.0
+    with:
+      # Escenario A: los cuatro servicios leen su configuración de este repo.
+      services: "quotation-service product-service risk-service pricing-service"
