@@ -1,0 +1,14 @@
+# -----------------------------------------------------------------------------
+# Resumen:     configuración global del perfil dev.
+# Propósito:   abre env y refresh, que los experimentos necesitan para ver el
+#              origen de cada valor y aplicar cambios sin reiniciar (2.3).
+# Cómo encaja: se suma a application.yml cuando el servicio arranca con dev.
+# Referencias: matriz de parámetros 3.3 (G-09); std-java-rules R09.
+# -----------------------------------------------------------------------------
+
+management:
+  endpoints:
+    web:
+      exposure:
+        # G-09
+        include: health,info,env,refresh

@@ -1,0 +1,37 @@
+# -----------------------------------------------------------------------------
+# Resumen:     configuración global, para todos los servicios y perfiles.
+# Propósito:   reglas compartidas que viven en un solo lugar: un cambio aquí
+#              llega a los cuatro servicios con un PR, sin reconstruir imágenes.
+# Cómo encaja: el Config Server la entrega a cualquier aplicación que consulte
+#              (archivos application* de la raíz). La carpeta de cada servicio
+#              gana sobre este archivo (por ejemplo C-10 sobre G-05).
+# Referencias: matriz de parámetros 3.3 (G-01 a G-08); CU-GLO-1 (E10).
+# Se cambia con un PR directo a main, no por sync-config.
+# -----------------------------------------------------------------------------
+
+business:
+  # G-01: moneda del journey (D20).
+  default-currency: PEN
+  # G-02: IGV en porcentaje; cambia por norma, no por código (CU-GLO-1).
+  igv-percent: 18
+  # G-03: decimales de redondeo, iguales en quotation y pricing.
+  rounding-decimals: 2
+
+http:
+  client:
+    # G-04
+    connect-timeout-ms: 1000
+    # G-05: quotation-service lo sobrescribe (C-10).
+    read-timeout-ms: 3000
+
+aws:
+  client:
+    # G-06
+    max-retries: 3
+    # G-07
+    api-timeout-ms: 2000
+
+logging:
+  level:
+    # G-08
+    root: INFO

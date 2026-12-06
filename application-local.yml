@@ -1,0 +1,13 @@
+# -----------------------------------------------------------------------------
+# Resumen:     configuración global del perfil local (Docker Compose).
+# Propósito:   apunta el SDK de AWS al emulador en vez de a AWS real.
+# Cómo encaja: solo existe en este perfil (std-java-rules R07); en ECS no se usa.
+# Referencias: matriz de parámetros 3.3 (G-10); T12.
+# -----------------------------------------------------------------------------
+
+aws:
+  # G-10: emulador de S3, DynamoDB y SQS en la red de Compose.
+  endpoint-override: http://aws-emulator:9297
+  s3:
+    # G-10: el emulador no resuelve buckets como subdominio.
+    path-style: true
