@@ -1,0 +1,43 @@
+# -----------------------------------------------------------------------------
+# Resumen:     reglas del journey de quotation-service.
+# Propósito:   lo que el área comercial y operaciones cambian sin tocar código
+#              ni imagen: vigencia, coberturas, tiempos, reintentos, retención,
+#              eventos y dónde están los otros servicios.
+# Cómo encaja: al integrar en develop, la sincronización copia esta carpeta a
+#              quotation-service/ en lab-cfgserver-properties-pub (PR 2). No se
+#              edita allá a mano (std-config-externalization R06). Moneda, IGV,
+#              redondeo y timeouts de conexión vienen del global (G-01 a G-05).
+# Referencias: C-01 a C-10; casos de uso CU-COT-1 a CU-COT-3.
+# -----------------------------------------------------------------------------
+
+quotation:
+  # C-01: días de vigencia de la cotización (CU-COT-1 la sube a 30).
+  validity-days: 15
+  # C-02: máximo de coberturas ofrecidas (CU-COT-3 lo baja a 6).
+  max-coverages: 8
+  # C-03: milisegundos máximos del journey completo (CU-COT-2 lo sube a 9000).
+  total-timeout-ms: 6000
+  # C-04: reintentos hacia cada servicio (CU-COT-2 lo baja a 1).
+  retries: 2
+  persistence:
+    # C-05: días que DynamoDB conserva la cotización; no es la vigencia
+    # (CU-COT-3 lo sube a 60).
+    ttl-days: 30
+  event:
+    # C-06: interruptor de la publicación en SQS (CU-COT-3 lo apaga).
+    enabled: true
+
+services:
+  # C-07 a C-09: nombres de Service Connect; la topología es dato de despliegue.
+  product:
+    base-url: http://product-service:8080
+  risk:
+    base-url: http://risk-service:8080
+  pricing:
+    base-url: http://pricing-service:8080
+
+http:
+  client:
+    # C-10: sobrescribe al global (G-05) solo aquí, porque la tarifa es lenta
+    # (CU-COT-2 lo sube a 8000).
+    read-timeout-ms: 5000
