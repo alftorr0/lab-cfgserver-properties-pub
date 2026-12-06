@@ -1,0 +1,30 @@
+# -----------------------------------------------------------------------------
+# Resumen:     reglas de negocio de risk-service.
+# Propósito:   lo que el área de riesgos cambia sin tocar código ni imagen:
+#              quién es elegible por edad y score, desde qué score el riesgo es
+#              alto, y qué lista restrictiva se usa y cuánto tarda en verse.
+# Cómo encaja: al integrar en develop, la sincronización copia esta carpeta a
+#              risk-service/ en lab-cfgserver-properties-pub, el único escenario
+#              de este servicio (PR 2). No se edita allá a mano
+#              (std-config-externalization R06).
+# Referencias: R-01 a R-07; casos de uso CU-RIE-1 a CU-RIE-3.
+# -----------------------------------------------------------------------------
+
+risk:
+  # R-01: edad mínima del asegurado, en años (CU-RIE-3 la sube a 21).
+  min-age: 18
+  # R-02: edad máxima del asegurado, en años (CU-RIE-1 la baja a 70).
+  max-age: 75
+  # R-03: score crediticio mínimo para ser elegible (CU-RIE-1 lo sube a 650).
+  min-score: 600
+  # R-04: por debajo de este score el riesgo es ALTO; desde aquí, MEDIO
+  # (CU-RIE-3 lo sube a 720).
+  high-level-threshold: 700
+  restricted-list:
+    # R-05: interruptor de la revisión contra la lista restrictiva.
+    enabled: true
+  list:
+    # R-06: segundos que se reutiliza la lista leída de S3 (CU-RIE-2 lo baja a 60).
+    cache-ttl-seconds: 300
+    # R-07: archivo vigente dentro del bucket de datos (CU-RIE-2 pasa a v2).
+    object-key: risk/restricted-list-v1.json
