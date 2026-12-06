@@ -1,0 +1,11 @@
+# -----------------------------------------------------------------------------
+# Resumen:     reglas de tarificación de pricing-service que cambian en prd.
+# Propósito:   la tasa de producción es distinta a la de los demás ambientes.
+# Cómo encaja: el Config Server lo aplica encima de application.yml cuando el
+#              servicio corre con el perfil prd. Lo copia la sincronización.
+# Referencias: T-01; CU-TAR-1.
+# -----------------------------------------------------------------------------
+
+pricing:
+  # T-01: tasa base en prd, en porcentaje.
+  base-rate-percent: 3.5
