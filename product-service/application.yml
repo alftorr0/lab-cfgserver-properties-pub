@@ -15,7 +15,7 @@ product:
   active-catalog: AUTO-01,AUTO-02
   # PR-02: deducible informado en la cotización, en porcentaje (CU-PRO-2).
   deductible-percent: 10
-  # PR-03: suma asegurada máxima, en USD (CU-PRO-3).
-  max-sum-insured-usd: 60000
+  # PR-03: suma asegurada máxima, en PEN, la moneda del journey (CU-PRO-3).
+  max-sum-insured: 60000
   # PR-04: segundos que se reutiliza un producto leído de DynamoDB (CU-PRO-3).
   cache-ttl-seconds: 60
