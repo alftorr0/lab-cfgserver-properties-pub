@@ -1,0 +1,14 @@
+# -----------------------------------------------------------------------------
+# Resumen:     configuración global del perfil prd.
+# Propósito:   deja expuesto solo lo mínimo: env muestra configuración y
+#              refresh permite cambiarla, no se abren en producción.
+# Cómo encaja: se suma a application.yml cuando el servicio arranca con prd.
+# Referencias: matriz de parámetros 3.3 (G-09); std-java-rules R09.
+# -----------------------------------------------------------------------------
+
+management:
+  endpoints:
+    web:
+      exposure:
+        # G-09
+        include: health,info
