@@ -1,0 +1,22 @@
+# -----------------------------------------------------------------------------
+# Resumen:     reglas de negocio de product-service.
+# Propósito:   lo que el área de producto y de riesgos cambia sin tocar código
+#              ni imagen: qué se vende, el deducible, el tope y cuánto tarda en
+#              verse un cambio del catálogo.
+# Cómo encaja: al integrar en develop, la sincronización copia esta carpeta a
+#              product-service/ en lab-cfgserver-properties-pub (PR 2).
+#              No se edita allá a mano
+#              (std-config-externalization R06).
+# Referencias: PR-01 a PR-04; casos de uso CU-PRO-1 a CU-PRO-3.
+# -----------------------------------------------------------------------------
+
+product:
+  # PR-01: productos que se pueden cotizar, separados por coma (CU-PRO-1
+  # agrega AUTO-03).
+  active-catalog: AUTO-01,AUTO-02
+  # PR-02: deducible informado en la cotización, en porcentaje (CU-PRO-2).
+  deductible-percent: 10
+  # PR-03: suma asegurada máxima, en USD (CU-PRO-3).
+  max-sum-insured-usd: 60000
+  # PR-04: segundos que se reutiliza un producto leído de DynamoDB (CU-PRO-3).
+  cache-ttl-seconds: 60
