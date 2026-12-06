@@ -1,0 +1,25 @@
+# -----------------------------------------------------------------------------
+# Resumen:     reglas de tarificación de pricing-service.
+# Propósito:   lo que el área comercial y el actuario cambian sin tocar código
+#              ni imagen: la tasa, el recargo por conductor joven, el descuento
+#              por no tener siniestros y qué tabla de factores se usa.
+# Cómo encaja: al integrar en develop, la sincronización copia esta carpeta a
+#              pricing-service/ en lab-cfgserver-properties-pub (PR 2). No se
+#              edita allá a mano (std-config-externalization R06). Moneda, IGV y
+#              redondeo no van aquí: son globales (G-01 a G-03).
+# Referencias: T-01 a T-05; casos de uso CU-TAR-1 a CU-TAR-3.
+# -----------------------------------------------------------------------------
+
+pricing:
+  # T-01: tasa base sobre la suma asegurada, en porcentaje (CU-TAR-1 la baja a
+  # 3.0). En prd la sobrescribe application-prd.yml.
+  base-rate-percent: 3.2
+  # T-02: recargo por conductor joven, en porcentaje (CU-TAR-2 lo sube a 20).
+  young-driver-surcharge-percent: 15
+  # T-03: descuento por no tener siniestros, en porcentaje (CU-TAR-2 lo sube a 12).
+  no-claims-discount-percent: 10
+  factors:
+    # T-04: tabla vigente dentro del bucket de datos (CU-TAR-3 pasa a v2).
+    object-key: pricing/risk-factors-v1.json
+    # T-05: segundos que se reutiliza la tabla leída de S3 (CU-TAR-3 lo baja a 60).
+    cache-ttl-seconds: 300
