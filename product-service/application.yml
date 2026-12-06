@@ -4,9 +4,8 @@
 #              ni imagen: qué se vende, el deducible, el tope y cuánto tarda en
 #              verse un cambio del catálogo.
 # Cómo encaja: al integrar en develop, la sincronización copia esta carpeta a
-#              product-service/ en lab-cfgserver-properties-pub (PR 2).
-#              No se edita allá a mano
-#              (std-config-externalization R06).
+#              product-service/ en lab-cfgserver-properties-pub (PR 2). No se
+#              edita allá a mano (std-config-externalization R06).
 # Referencias: PR-01 a PR-04; casos de uso CU-PRO-1 a CU-PRO-3.
 # -----------------------------------------------------------------------------
 
