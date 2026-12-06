@@ -4,7 +4,7 @@
 #              edición a mano de una carpeta de servicio llegue a main, que es
 #              la rama que sirve el Config Server. No usa credenciales.
 # Cómo encaja: llama a properties-validate de lab-cfgserver-workflows, fijado
-#              por SHA del tag v1.1.0. Renovate propone las versiones nuevas.
+#              por SHA del tag v1.2.1. Renovate propone las versiones nuevas.
 # Referencias: std-config-externalization R16; std-github-actions R02, R09;
 #              std-git-repo-structure 4.3 y R07.
 # -----------------------------------------------------------------------------
