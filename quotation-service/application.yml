@@ -14,7 +14,7 @@ quotation:
   # C-01: días de vigencia de la cotización (CU-COT-1 la sube a 30).
   validity-days: 30
   # C-02: máximo de coberturas ofrecidas (CU-COT-3 lo baja a 6).
-  max-coverages: 6
+  max-coverages: 5
   # C-03: milisegundos máximos del journey completo (CU-COT-2 lo sube a 9000).
   total-timeout-ms: 6000
   # C-04: reintentos hacia cada servicio (CU-COT-2 lo baja a 1).
