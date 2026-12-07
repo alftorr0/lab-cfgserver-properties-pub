@@ -13,7 +13,7 @@ business:
   # G-01: moneda del journey (D20).
   default-currency: PEN
   # G-02: IGV en porcentaje; cambia por norma, no por código (CU-GLO-1).
-  igv-percent: 18
+  igv-percent: 20
   # G-03: decimales de redondeo, iguales en quotation y pricing.
   rounding-decimals: 2
 
