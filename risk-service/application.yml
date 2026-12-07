@@ -25,6 +25,6 @@ risk:
     enabled: true
   list:
     # R-06: segundos que se reutiliza la lista leída de S3 (CU-RIE-2 lo baja a 60).
-    cache-ttl-seconds: 300
+    cache-ttl-seconds: 60
     # R-07: archivo vigente dentro del bucket de datos (CU-RIE-2 pasa a v2).
-    object-key: risk/restricted-list-v1.json
+    object-key: risk/restricted-list-v2.json
