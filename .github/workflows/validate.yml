@@ -28,7 +28,7 @@ jobs:
     name: Propiedades
     permissions:
       contents: read
-    uses: alftorr0/lab-cfgserver-workflows/.github/workflows/properties-validate.yml@1c0227ce1f01de57d0609a4dbcb17bac85befd02 # v1.2.1
+    uses: alftorr0/lab-cfgserver-workflows/.github/workflows/properties-validate.yml@1ff55599ddaeba420e8ded7607e769dd4b60c869 # v2.1.0
     with:
       # Escenario A: los cuatro servicios leen su configuración de este repo.
       services: "quotation-service product-service risk-service pricing-service"
