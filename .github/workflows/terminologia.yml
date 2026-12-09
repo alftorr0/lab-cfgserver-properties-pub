@@ -26,4 +26,4 @@ jobs:
     name: Terminología
     permissions:
       contents: read
-    uses: alftorr0/lab-cfgserver-workflows/.github/workflows/pr-terminology.yml@39ce4a76a8cda66fbf8a8461e9123195b7573d2a # v2.2.0
+    uses: alftorr0/lab-cfgserver-workflows/.github/workflows/pr-terminology.yml@2cbe89fd4e4b247c57c39a00c312fdec51c673d6 # v2.2.1
