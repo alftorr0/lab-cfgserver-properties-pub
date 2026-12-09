@@ -1,0 +1,29 @@
+# -----------------------------------------------------------------------------
+# Resumen:     revisa que la sección 13 de cada PR explique todos los términos.
+# Propósito:   que quien revisa un PR sin contexto técnico encuentre explicado
+#              cada término del mapa común de terminología que use el cuerpo.
+# Cómo encaja: llama al workflow reutilizable pr-terminology de
+#              lab-cfgserver-workflows. Corre también al editar el cuerpo.
+# Referencias: git-repo-structure R12
+#              (https://github.com/alftorr0/platform-baselines/blob/main/git/git-repo-structure.md).
+# -----------------------------------------------------------------------------
+name: terminologia
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, edited, synchronize, reopened]
+
+# Sin permisos por defecto: el workflow llamado pide solo lo que usa.
+permissions: {}
+
+concurrency:
+  group: terminologia-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  terminologia:
+    name: Terminología
+    permissions:
+      contents: read
+    uses: alftorr0/lab-cfgserver-workflows/.github/workflows/pr-terminology.yml@39ce4a76a8cda66fbf8a8461e9123195b7573d2a # v2.2.0
