@@ -35,3 +35,5 @@ logging:
   level:
     # G-08
     root: INFO
+
+p08TestKey: 1
