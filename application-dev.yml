@@ -12,3 +12,5 @@ management:
       exposure:
         # G-09
         include: health,info,env,refresh
+
+p08-test: '{cipher}AQBp08'
