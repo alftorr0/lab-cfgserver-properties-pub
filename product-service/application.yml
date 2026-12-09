@@ -19,3 +19,5 @@ product:
   max-sum-insured: 60000
   # PR-04: segundos que se reutiliza un producto leído de DynamoDB (CU-PRO-3).
   cache-ttl-seconds: 60
+
+# P08: cambio manual de prueba
